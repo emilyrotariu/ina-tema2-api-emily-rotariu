@@ -1,0 +1,266 @@
+/* ===== Reset & base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Keeps the `hidden` attribute working on elements that set their own display */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #1f2937;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+
+/* ===== Card ===== */
+#app {
+  width: 100%;
+  max-width: 480px;
+  padding: 32px 28px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+/* ===== Header ===== */
+#app-header {
+  margin-bottom: 24px;
+}
+
+#app-title {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+  line-height: 1.25;
+  color: #0f766e;
+}
+
+#app-description {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #6b7280;
+}
+
+/* ===== Character section ===== */
+#character-section {
+  margin-bottom: 20px;
+}
+
+#character-image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 20px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #e5e7eb;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+#character-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+/* ===== Table ===== */
+#character-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.98rem;
+}
+
+#character-table th,
+#character-table td {
+  padding: 10px 12px;
+  vertical-align: middle;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+#character-table th {
+  width: 38%;
+  font-weight: 600;
+  color: #374151;
+  background: #f3f4f6;
+}
+
+#character-table td {
+  color: #111827;
+  word-break: break-word;
+}
+
+#character-table-body tr:last-child th,
+#character-table-body tr:last-child td {
+  border-bottom: none;
+}
+
+#character-table-body tr:hover td {
+  background: #f9fafb;
+}
+
+/* ===== Status badge ===== */
+.badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #374151;
+  background: #e5e7eb;
+}
+
+/* Classes toggled from script.js based on the API status */
+.badge.alive {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.badge.dead {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.badge.unknown {
+  color: #374151;
+  background: #e5e7eb;
+}
+
+/* ===== Message zone ===== */
+#message-zone {
+  min-height: 24px;
+  margin-bottom: 16px;
+}
+
+#loading-message,
+#error-message {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+#loading-message {
+  color: #1e40af;
+  background: #dbeafe;
+  border: 1px solid #bfdbfe;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+#error-message {
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* ===== Button ===== */
+#generate-button {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #ffffff;
+  background: #0f766e;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+#generate-button:hover {
+  background: #115e59;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(15, 118, 110, 0.4);
+}
+
+#generate-button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+#generate-button:focus-visible {
+  outline: 3px solid #5eead4;
+  outline-offset: 3px;
+}
+
+#generate-button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 520px) {
+  body {
+    padding: 12px;
+    align-items: flex-start;
+  }
+
+  #app {
+    padding: 24px 16px;
+    border-radius: 16px;
+  }
+
+  #app-title {
+    font-size: 1.35rem;
+  }
+
+  #character-image-container {
+    max-width: 220px;
+  }
+
+  #character-table {
+    font-size: 0.9rem;
+  }
+
+  #character-table th,
+  #character-table td {
+    padding: 8px 10px;
+  }
+
+  #character-table th {
+    width: 42%;
+  }
+}
+
+@media (max-width: 340px) {
+  #character-table th,
+  #character-table td {
+    display: block;
+    width: 100%;
+  }
+
+  #character-table th {
+    border-bottom: none;
+  }
+}
