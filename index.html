@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rick and Morty - Generator de personaje</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <header id="app-header">
+      <h1 id="app-title">Rick and Morty - Generator de personaje</h1>
+      <p id="app-description">
+        Apasă butonul pentru a încărca un personaj aleatoriu din serialul Rick and Morty,
+        folosind datele din Rick and Morty API.
+      </p>
+    </header>
+
+    <section id="character-section">
+      <div id="character-image-container">
+        <img id="character-image" src="" alt="Portretul unui personaj din serialul Rick and Morty, generat aleatoriu; apasă butonul pentru a încărca un personaj">
+      </div>
+
+      <table id="character-table">
+        <tbody id="character-table-body">
+          <tr id="row-name">
+            <th id="label-name" scope="row">Name</th>
+            <td id="value-name">-</td>
+          </tr>
+          <tr id="row-status">
+            <th id="label-status" scope="row">Status</th>
+            <td id="value-status">-</td>
+          </tr>
+          <tr id="row-status-badge">
+            <th id="label-status-badge" scope="row">Status badge</th>
+            <td id="value-status-badge">
+              <span id="status-badge" class="badge">-</span>
+            </td>
+          </tr>
+          <tr id="row-species">
+            <th id="label-species" scope="row">Species</th>
+            <td id="value-species">-</td>
+          </tr>
+          <tr id="row-gender">
+            <th id="label-gender" scope="row">Gender</th>
+            <td id="value-gender">-</td>
+          </tr>
+          <tr id="row-origin">
+            <th id="label-origin" scope="row">Origin</th>
+            <td id="value-origin">-</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="message-zone" aria-live="polite">
+      <p id="loading-message" hidden>Se încarcă...</p>
+      <p id="error-message" hidden></p>
+    </section>
+
+    <button id="generate-button" type="button">Generează personaj nou</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
